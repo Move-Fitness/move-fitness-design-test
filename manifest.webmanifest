@@ -1,0 +1,13 @@
+{
+  "name": "MOVE Fitness Design C Test",
+  "short_name": "MOVE Design C",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064b4b",
+  "theme_color": "#087f79",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
