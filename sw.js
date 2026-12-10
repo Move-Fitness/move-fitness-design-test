@@ -1,5 +1,5 @@
 /* MOVE Design C: cache is confined to this service worker's registration scope. */
-const CACHE = 'move-design-c-test-v1';
+const CACHE = 'move-design-c-test-v2';
 const ASSETS = ['./index.html','./app.js','./move-import.js','./move-sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./MOVE_Logo_Bogen_Transparent.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -16,11 +16,11 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(request).catch(() => caches.match('./index.html')));
     return;
   }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+  event.respondWith((url.pathname.endsWith('/app.js') ? fetch(request).then(response => { if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));}return response;}).catch(()=>caches.match(request)) : caches.match(request).then(cached => cached || fetch(request).then(response => {
     if (response.ok && response.type === 'basic') {
       const copy = response.clone();
       event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
     }
     return response;
-  })));
+  }))));
 });
